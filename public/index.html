@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta
+      name="description"
+      content="SKY SHOP — український магазин вуличного одягу. Худі, куртки, футболки, штани, взуття й аксесуари з доставкою Новою поштою."
+    />
+    <title>SKY SHOP — одяг та взуття</title>
+    <link rel="icon" href="/img/mark.svg" />
+    <link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/shop.js" type="module"></script>
+  </head>
+  <body>
+    <a href="#catalog" class="skip">Перейти до товарів</a>
+    <header class="header">
+      <div class="wrap bar">
+        <button class="iconBtn smallNav" data-act="menu" aria-label="Меню" data-icon="menu"></button>
+        <a class="brand" href="/" aria-label="SKY SHOP"
+          ><img src="/img/mark.svg" alt="" /><span>SKY SHOP</span></a
+        >
+        <nav id="nav" aria-label="Головна навігація">
+          <div class="navGroup">
+            <button id="catalogBtn" data-act="categories" aria-expanded="false" aria-controls="catalogMenu">
+              Каталог <i data-icon="down"></i>
+            </button>
+            <div id="catalogMenu" hidden></div>
+          </div>
+          <button data-act="collection" data-id="new">Новинки</button>
+          <button data-act="collection" data-id="sale">Знижки</button>
+          <button data-act="delivery">Доставка та оплата</button>
+          <button data-act="contacts">Контакти</button>
+        </nav>
+        <div class="tools">
+          <form role="search" id="searchForm">
+            <button aria-label="Шукати" data-icon="search"></button>
+            <input
+              id="search"
+              autocomplete="off"
+              placeholder="Пошук товарів"
+              aria-label="Пошук товарів"
+              type="search"
+              maxlength="70"
+            />
+            <button
+              type="button"
+              data-act="clearSearch"
+              id="searchClear"
+              hidden
+              aria-label="Очистити пошук"
+              data-icon="x"
+            ></button>
+          </form>
+          <button class="iconBtn smallNav" data-act="search" aria-label="Пошук" data-icon="search"></button>
+          <button class="iconBtn" id="favoritesBtn" data-act="favorites" aria-label="Обране">
+            <i data-icon="heart"></i><span id="favDot" hidden></span>
+          </button>
+          <span class="rule"></span>
+          <button class="basket" data-act="cart" aria-label="Кошик">
+            <i data-icon="bag"></i><span>Кошик</span><b id="cartCount">0</b>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="banner" aria-label="Колекції" aria-roledescription="Карусель">
+        <img
+          class="bannerPic"
+          src="/img/hero.webp"
+          alt="Колекція SKY SHOP на тлі міських будинків"
+          fetchpriority="high"
+        />
+        <div class="heroContent">
+          <div class="kicker"><i></i><i></i><i></i><span>Нова колекція</span></div>
+          <h1>SKY SHOP</h1>
+          <svg class="stroke" aria-hidden="true" viewBox="0 0 461 36" preserveAspectRatio="none">
+            <defs>
+              <filter id="paint">
+                <feTurbulence baseFrequency=".055 .55" numOctaves="3" seed="9" result="rough" />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="rough"
+                  scale="5"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+            <g fill="currentColor" filter="url(#paint)">
+              <path d="M12 20 Q195 -7 455 9 L394 10 438 14 Q269 7 123 24 L176 18 37 31 52 26 1 31Z" />
+              <path
+                d="M26 16 Q188 -3 364 6 Q187 2 26 19Z M69 32 Q183 16 312 15 Q192 19 69 34Z M17 27 L6 25 137 10Z"
+              />
+            </g>
+          </svg>
+          <button class="primary heroButton" data-act="hero">
+            <span>До каталогу</span><i data-icon="arrow"></i>
+          </button>
+        </div>
+        <div class="dots">
+          <button aria-label="Слайд 1" data-act="slide" data-id="0" aria-pressed="true"></button>
+          <button aria-label="Слайд 2" data-act="slide" data-id="1" aria-pressed="false"></button>
+          <button aria-label="Слайд 3" data-act="slide" data-id="2" aria-pressed="false"></button>
+        </div>
+        <div class="slideControls">
+          <button aria-label="Попередній слайд" data-act="prev" data-icon="left"></button>
+          <button aria-label="Наступний слайд" data-act="next" data-icon="right"></button>
+        </div>
+      </section>
+      <section id="catalog" aria-label="Каталог товарів">
+        <div class="toolbar">
+          <div id="categories" aria-label="Категорії"></div>
+          <div class="filters">
+            <button data-act="filters" class="filterBtn">
+              <i data-icon="sliders"></i>Фільтри<b id="filterCount" hidden></b>
+            </button>
+            <label class="sort"
+              ><i data-icon="sort"></i><span id="sortTitle">Сортування</span><i data-icon="down"></i>
+              <select id="sort" aria-label="Сортування">
+                <option value="">За замовчуванням</option>
+                <option value="new">Спочатку новинки</option>
+                <option value="asc">Від дешевих</option>
+                <option value="desc">Від дорогих</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="selection" hidden></div>
+        <div id="products" aria-live="polite"><p>Завантаження товарів…</p></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <div>
+          <a class="brand" href="/"><img src="/img/mark.svg" alt="" /><span>SKY SHOP</span></a>
+          <p>© <span id="year"></span> SKY SHOP</p>
+        </div>
+        <div>
+          <strong>Магазин</strong><button data-act="collection" data-id="all">Усі товари</button
+          ><button data-act="collection" data-id="new">Новинки</button
+          ><button data-act="collection" data-id="sale">Знижки</button>
+        </div>
+        <div>
+          <strong>Покупцям</strong><button data-act="delivery">Доставка та оплата</button
+          ><button data-act="contacts">Контакти</button><button data-act="privacy">Конфіденційність</button>
+        </div>
+        <div>
+          <strong>Telegram</strong
+          ><a href="https://t.me/sky_shop15" target="_blank" rel="noopener">Канал ↗</a
+          ><a href="https://t.me/skyshop_manager" target="_blank" rel="noopener">Менеджер ↗</a
+          ><a id="botLink" href="https://t.me/skyshop_order_bot" target="_blank" rel="noopener"
+            >Бот замовлень ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialogTitle"><div id="panel"></div></dialog>
+    <div id="toasts" role="status" hidden></div>
+    <noscript>Для перегляду каталогу увімкніть JavaScript у браузері.</noscript>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "sky-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Український магазин SKY SHOP і Telegram-бот для замовлень",
+  "type": "module",
+  "engines": { "node": ">=24.0.0 <25" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check public/shop.js && node --check server.js && npm test"
+  }
+}

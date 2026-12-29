@@ -1,0 +1,1 @@
+# No Python runtime dependencies. Both the shop and Telegram bot run in Node.js 24.

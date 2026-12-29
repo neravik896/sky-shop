@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: sky-shop15
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: node --test tests/*.test.js
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: 0.0.0.0
+      - key: COD_DEPOSIT
+        value: "200"
+      - key: BOT_TOKEN
+        sync: false
+      - key: SHOP_CARD
+        sync: false
+      - key: SKY_API_URL
+        sync: false
+      - key: SKY_API_SECRET
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
