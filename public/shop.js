@@ -135,14 +135,14 @@ document.addEventListener('keydown', (e) => {
   }
 });
 const slides = [
-  ['hero', 'Нова колекція', 'SKY SHOP', 'До каталогу', 'all', 'Колекція SKY SHOP на тлі міських будинків'],
-  ['drop', 'Худі та зіп-худі', 'NEW DROP', 'Дивитися худі', 'Худі', 'Темне худі з принтом крил'],
-  ['sale', 'Вибрані моделі', 'SALE', 'До знижок', 'sale', 'Широкі джинси з висвітленого деніму'],
+  ['hero', 'Нова колекція', 'SKY SHOP', 'До каталогу', 'all', 'Куртки та шапка з нової колекції SKY SHOP'],
+  ['drop', 'Взуття та новинки', 'NEW DROP', 'Дивитися новинки', 'new', 'Чорні кросівки та синя сумка SKY SHOP'],
+  ['sale', 'Вибрані моделі', 'SALE', 'До знижок', 'sale', 'Шкіряна сумка та годинник SKY SHOP'],
 ];
 function changeSlide(n) {
   slide = (n + slides.length) % slides.length;
   const [image, label, title, button, , alt] = slides[slide];
-  $('.bannerPic').src = '/img/' + image + '.webp';
+  $('.bannerPic').src = '/img/' + image + '.jpg';
   $('.bannerPic').alt = alt;
   $('.banner').dataset.slide = slide;
   $('.kicker span').textContent = label;

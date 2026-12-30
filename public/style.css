@@ -347,7 +347,7 @@ input::placeholder {
   position: absolute;
   inset: 0;
   object-fit: cover;
-  object-position: 50% 12%;
+  object-position: 50% 50%;
   z-index: -2;
 }
 .banner:after {
@@ -1555,13 +1555,14 @@ legend {
     height: clamp(225px, 59vw, 275px);
   }
   .bannerPic {
-    object-position: 83% center;
+    object-position: 78% center;
   }
   .banner:after {
     background: linear-gradient(90deg, #0008, transparent 79%), linear-gradient(0deg, #0008, transparent 65%);
   }
-  .banner[data-slide='1'] .bannerPic {
-    object-position: 64% center;
+  .banner[data-slide='1'] .bannerPic,
+  .banner[data-slide='2'] .bannerPic {
+    object-position: 75% center;
   }
   .heroContent {
     margin-left: 6%;
